@@ -2,14 +2,12 @@
 <html lang="en-ca">
 
   <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOBS BEERS</title>
+    <title>BOB'S BEERS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&family=Ledger&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700&family=Inter:wght@400;600&family=Ledger&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
     <style>
       * {
         box-sizing: border-box;
@@ -21,15 +19,10 @@
         line-height: 1.5;
         color: #ffffff;
         background-color: #b45309;
-        background-image:
-          radial-gradient(circle at 24px 38px, rgba(255, 251, 235, 0.5) 4px, transparent 5px),
-          radial-gradient(circle at 112px 26px, rgba(255, 255, 255, 0.35) 2px, transparent 2px),
-          radial-gradient(circle at 68px 130px, rgba(255, 251, 235, 0.45) 9px, transparent 10px),
-          radial-gradient(circle at 165px 185px, rgba(255, 255, 255, 0.4) 15px, transparent 16px),
-          radial-gradient(circle at 160px 180px, rgba(255, 255, 255, 0.55) 3px, transparent 5px),
-          radial-gradient(circle at 35px 215px, rgba(255, 251, 235, 0.3) 6px, transparent 10px),
-          linear-gradient(to bottom, #f59e0b, #b45309);
-        background-size: 210px 260px, 210px 260px, 210px 260px, 210px 260px, 210px 260px, 210px 260px, 100% 100%;
+        background-image: url("bubbles.jpg");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
       }
 
       h1,
@@ -49,20 +42,27 @@
         line-height: 1.2;
       }
 
-      #headline {
-        font-size: 2.5em;
-        margin-bottom: 12px;
+      a:link {
+        color: #f59e0b;
+        text-decoration: none;
       }
 
-      #subhead {
-        font-size: 1.1em;
-        margin-bottom: 16px;
+      a:visited {
+        color: #d97706;
+      }
+
+      a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+      }
+
+      a:active {
+        color: #fbbf24;
       }
 
       .container {
-        max-width: 1100px;
+        max-width: 1200px;
         margin: 0 auto;
-        padding: 24px;
       }
 
       header {
@@ -77,9 +77,9 @@
         align-items: center;
       }
 
-      header h1 {
+      .logo {
         font-family: "Oswald", sans-serif;
-        font-size: 1.25em;
+        font-size: 1.4em;
         margin: 0;
       }
 
@@ -94,11 +94,8 @@
         margin-left: 18px;
       }
 
-      footer a {
-        color: #ffffff;
-      }
-
-      header li a {
+      header li a:link,
+      header li a:visited {
         color: #ffffff;
         text-decoration: none;
         font-size: 0.8em;
@@ -106,12 +103,17 @@
       }
 
       header li a:hover {
+        color: #f59e0b;
         text-decoration: underline;
+      }
+
+      header li a:active {
+        color: #d97706;
       }
 
       .greeting {
         display: block;
-        font-size: 0.75em;
+        font-size: 0.8em;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -119,12 +121,18 @@
         color: #d97706;
       }
 
-      .byline {
-        font-size: 0.9em;
+      .subtitle {
+        font-size: 1em;
         margin-bottom: 16px;
       }
 
-      .badge {
+      .section-title {
+        font-size: 1.8em;
+        margin-bottom: 12px;
+      }
+
+      .badge:link,
+      .badge:visited {
         display: inline-block;
         background-color: #d97706;
         color: #ffffff;
@@ -134,13 +142,24 @@
         font-weight: 700;
       }
 
+      .badge:hover {
+        background-color: #b45309;
+        color: #ffffff;
+        text-decoration: none;
+      }
+
+      .badge:active {
+        background-color: #92400e;
+        color: #ffffff;
+      }
+
       .container img {
         max-width: 100%;
         height: auto;
         display: block;
       }
 
-      #main-content {
+      #overview {
         background-color: #141414;
         color: #ffffff;
         padding: 36px;
@@ -152,16 +171,22 @@
         align-items: center;
       }
 
-      #main-content .byline {
+      #headline {
+        font-size: 2.5em;
+        margin-bottom: 16px;
+      }
+
+
+      #overview .subtitle {
         color: #cccccc;
       }
 
-      #main-content img {
+      #overview img {
         width: 100%;
         border-radius: 5px;
       }
 
-      #sidebar {
+      #families {
         background-color: #f5f2ec;
         color: #111111;
         padding: 36px;
@@ -172,46 +197,42 @@
         gap: 16px;
       }
 
-      #sidebar .greeting,
-      #sidebar .ingredients-heading,
-      #sidebar .byline {
+      #families .greeting,
+      #families .section-title,
+      #families .subtitle {
         grid-column: 1 / -1;
         text-align: center;
       }
 
-      .grid-item {
+      #families .greeting,
+      #styles .greeting {
+        color: #92400e;
+      }
+
+      .family-card {
         background-color: #f5f2ec;
         border: 1px solid #dddddd;
         padding: 16px;
         border-radius: 4px;
       }
 
-      .grid-item img {
+      .family-card img {
         margin-bottom: 12px;
         width: 100%;
         height: 130px;
         object-fit: cover;
       }
 
-      .grid-item h3 {
+      .family-card h3 {
         font-size: 1.2em;
-        margin-bottom: 6px;
-      }
-
-      .ingredients-heading {
-        font-size: 1.8em;
         margin-bottom: 8px;
       }
 
-      .yeild {
-        font-size: 0.9em;
+      .yield {
+        font-size: 1em;
+        line-height: 1.5;
         color: #444444;
         margin-bottom: 0;
-      }
-
-      #sidebar .byline {
-        color: #555555;
-        margin-bottom: 12px;
       }
 
       #top10 {
@@ -229,7 +250,7 @@
         margin-bottom: 6px;
       }
 
-      #top10 .byline {
+      #top10 .subtitle {
         color: #cccccc;
       }
 
@@ -244,7 +265,8 @@
         padding: 14px 18px;
         margin-bottom: 8px;
         border-radius: 4px;
-        font-size: 0.9em;
+        font-size: 1em;
+        line-height: 1.5;
         color: #dddddd;
       }
 
@@ -252,7 +274,7 @@
         display: inline-block;
         width: 150px;
         color: #ffffff;
-        font-size: 1.05em;
+        font-size: 1.2em;
       }
 
       #top10 li:first-child {
@@ -264,13 +286,17 @@
       #top10 li:first-child strong {
         display: block;
         width: auto;
-        font-size: 1.4em;
+        font-size: 1.5em;
         margin-bottom: 6px;
       }
 
       #top10 li:first-child .badge {
         background-color: #111111;
         margin-top: 12px;
+      }
+
+      #top10 li:first-child .badge:hover {
+        background-color: #333333;
       }
 
       #styles {
@@ -283,40 +309,43 @@
 
       #styles h2 {
         font-size: 1.8em;
-        margin-bottom: 8px;
+        margin-bottom: 12px;
       }
 
-      #styles .byline {
+      #styles .subtitle {
         color: #555555;
       }
 
-      #styles ul {
-        list-style: none;
-        padding: 0;
-        margin: 0;
+      table {
+        width: 100%;
+        border-collapse: collapse;
         border: 1px solid #dddddd;
         background-color: #ffffff;
       }
 
-      #styles li {
+      th,
+      td {
         padding: 12px 16px;
+        text-align: left;
         border-bottom: 1px solid #eeeeee;
-        font-size: 0.9em;
+        font-size: 0.8em;
         color: #333333;
       }
 
-      #styles li:nth-child(even) {
+      th {
+        background-color: #141414;
+        color: #ffffff;
+        font-family: "Oswald", sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      tr:nth-child(even) {
         background-color: #faf8f4;
       }
 
-      #styles li:last-child {
+      tr:last-child td {
         border-bottom: none;
-      }
-
-      #styles li strong {
-        display: inline-block;
-        width: 140px;
-        color: #111111;
       }
 
       footer {
@@ -336,181 +365,192 @@
         margin: 0;
       }
 
-      @media (max-width: 750px) {
-        #main-content {
-          grid-template-columns: 1fr;
-        }
-
-        #sidebar {
-          grid-template-columns: repeat(2, 1fr);
-        }
+      footer a:link,
+      footer a:visited {
+        color: #ffffff;
       }
 
-      @meda (max-width: 599px) {
-
-        header .container,
-        footer .container {
-          display: block;
-        }
-
-        header li {
-          display: block;
-          margin-left: 0;
-          margin-top: 8px;
-        }
-
-        #sidebar {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      @media (min-width: 600px) {
-        .container {
-          padding: 32px;
-        }
+      footer a:hover {
+        color: #f59e0b;
       }
     </style>
   </head>
+
   <body id="top">
 
     <header>
       <div class="container">
-        <h1> BOB'S BEERS </h1>
-        <ul>
-          <li><a href="#families"> Beer Families</a></li>
-          <li><a href="#top10"> Top 10</a></li>
-          <li><a href="#styles"> Styles</a></li>
-        </ul>
+        <p class="logo"> BOB'S BEERS </p>
+        <nav>
+          <ul>
+            <li><a href="#overview">Overview</a></li>
+            <li><a href="#families"> Beer Families</a></li>
+            <li><a href="#top10"> Top 10</a></li>
+            <li><a href="#styles"> Styles</a></li>
+          </ul>
+        </nav>
       </div>
     </header>
 
-    <div class="container">
-      <div id="main-content">
+    <main id="main-content" class="container">
+      <section id="overview">
         <div>
           <p class="greeting">
             Good Beer. No Gatekeeping. </p>
           <h1 id="headline">
             Find your beer. Know your pour.
           </h1>
-          <p class="byline">
-            Great taste doesn't have to come with a big price tag.
+          <p class="subtitle">
+            Great taste doesn't have to come with a big price tag, whether it's a crisp <i>lager</i> or a dark stout.
           </p>
           <a href="#top10" class="badge">Explore the Top 10</a>
-          <img src="hero-beer.jpg" alt="Glass of beer on a counter">
+        </div>
+        <img src="hero-beer.jpg" alt="Glass of beer on a counter" width="500" height="300">
+      </section>
+
+      <section id="families">
+        <p class="greeting">
+          02 / Beer Families
+        </p>
+        <h2 class="section-title">
+          A little beer knowledge. A better pour.
+        </h2>
+        <p class="subtitle">
+          Lagers, Ales, Wheat Beers, and Stout
+        </p>
+
+        <div class="family-card">
+          <img src="lagers.jpg" alt="Glass of lager" width="250" height="125">
+          <h3>
+            Lagers
+          </h3>
+          <p class="yield">
+            Crisp, clean and easy drinking, a refreshing place to start.
+          </p>
         </div>
 
-        <div id="sidebar">
-          <p class="greeting" id="families">
-            02 / Beer Families
+        <div class="family-card">
+          <img src="ales.jpg" alt="Glass of ale" width="250" height="125">
+          <h3>
+            Ales
+          </h3>
+          <p class="yield">
+            Expressive, from fruity and bright to rich and malty.
           </p>
-          <h2 class="ingredients-heading">
-            A little beer knowledge. A better pour.
-          </h2>
-          <p class="byline">
-            Lagers, Ales, Wheat Beers, and Stout
-          </p>
-
-          <div class="grid-item">
-            <img src="lagers.jpg" alt="Glass of lager">
-            <h3>
-              Lagers
-            </h3>
-            <p class="yeild">
-              Crisp, clean and easy drinking, a refreshing place to start.
-            </p>
-          </div>
-
-          <div class="grid-item">
-            <img src="ales.jpg" alt="Glass of ale">
-            <h3>
-              Ales
-            </h3>
-            <p class="yeild">
-              Expressive, from fruity and bright to rich and malty.
-            </p>
-          </div>
-
-          <div class="grid-item">
-            <img src="wheat-beer.jpg" alt="Glass of wheat beer">
-            <h3>
-              Wheat Beers
-            </h3>
-            <p class="yeild">
-              Soft, often hazy and refreshing, with bready or citrus notes.
-            </p>
-          </div>
-
-          <div class="grid-item">
-            <img src="stout.jpg" alt="Glass of stout">
-            <h3>
-              Stout
-            </h3>
-            <p class="yeild">
-              Dark, rich-bodied beer with flavors of coffee and dark chocolate.
-            </p>
-          </div>
         </div>
 
-        <div id="top10">
-          <p class="greeting">
-            03 / Top 10
+        <div class="family-card">
+          <img src="wheat-beer.jpg" alt="Glass of wheat beer" width="250" height="125">
+          <h3>
+            Wheat Beers
+          </h3>
+          <p class="yield">
+            Soft, often hazy and refreshing, with bready or citrus notes.
           </p>
-          <h2>
-            Bob's Top Beer
-          </h2>
-          <p class="byline">
-            Personal picks
-          </p>
-
-          <ul>
-            <li>
-              <strong>#1 Busch</strong> - Busch takes the top spot overall because it delivers the ideal combination of cost and great quality. It’s a smooth beer with real flavor without having to compromise on getting a great beer.
-              <br>
-              <a href="https://www.lcbo.com/en/busch-168211" target="_blank" class="badge">Go Buy Busch</a>
-            </li>
-            <li><strong>#2 Bud Light</strong></li>
-            <li><strong>#3 Miller</strong> - Miller is the best light beer around, offering crisp, refreshing flavor. Its slightly higher price tag keeps it just a couple of spots lower, though it remains an easy go to.</li>
-            <li><strong>#4 Coors</strong></li>
-            <li><strong>#5 Corona</strong> - Corona is the smoothest, tastiest beer in my lineup for kicking back and relaxing. For the best experience, serve it ice cold with a fresh lime.</li>
-            <li><strong>#6 Stella</strong></li>
-            <li><strong>#7 Modelo</strong> - Modelo brings a thicker, smoother taste that stands out on a hot day. It is very refreshing making it an easy favorite when hot outside.</li>
-            <li><strong>#8 Budweiser</strong></li>
-            <li><strong>#9 Peroni</strong> - Peroni is a crisp beer that hits the spot when you are hungry. Clean and refreshing, it tastes amazing with barbecue food.</li>
-            <li><strong>#10 Sol</strong></li>
-          </ul>
         </div>
 
-        <div id="styles">
-          <p class="greeting">
-            04 / Styles
+        <div class="family-card">
+          <img src="stout.jpg" alt="Glass of stout" width="250" height="125">
+          <h3>
+            Stout
+          </h3>
+          <p class="yield">
+            Dark, rich-bodied beer with flavors of coffee and dark chocolate.
           </p>
-          <h2>
-            What's in your glass?
-          </h2>
-          <p class="byline">
-            Pilsner, Amber lager, Pale Ale, IPA, Wheat Beer, and Stout.
-          </p>
-
-          <ul>
-            <li><strong>Pilsner</strong> - Lager - Crisp malt with a clean, slightly hoppy finish.</li>
-            <li><strong>Amber Lager</strong> - Lager - Toasted malt with balanced hops and a smooth finish.</li>
-            <li><strong>Pale Ale</strong> - Ale - Balanced malt with hop character.</li>
-            <li><strong>IPA</strong> - Ale - Tastes of hops and bitterness.</li>
-            <li><strong>Wheat Beer</strong> - Wheat - Soft texture with light grain or citrus notes.</li>
-            <li><strong>Stout</strong> - Dark - Rich character with roasted coffee and chocolate notes.</li>
-          </ul>
         </div>
+      </section>
+
+      <section id="top10">
+        <p class="greeting">
+          03 / Top 10
+        </p>
+        <h2>
+          Bob's Top Beer
+        </h2>
+        <p class="subtitle">
+          Personal picks
+        </p>
+
+        <ul>
+          <li>
+            <strong>#1 Busch</strong> - Busch takes the top spot overall because it delivers the ideal combination of cost and great quality.
+            <br>
+            <a href="https://www.lcbo.com/en/busch-168211" target="_blank" class="badge">Go Buy Busch</a>
+          </li>
+          <li><strong>#2 Bud Light</strong></li>
+          <li><strong>#3 Miller</strong> - Miller is the best light beer around, offering crisp, refreshing flavor. Its slightly higher price tag keeps it just a couple of spots lower.</li>
+          <li><strong>#4 Coors</strong></li>
+          <li><strong>#5 Corona</strong> - Corona is the smoothest, tastiest beer in my lineup for kicking back and relaxing. For the best experience, serve it ice cold with a fresh lime.</li>
+          <li><strong>#6 Stella</strong></li>
+          <li><strong>#7 Modelo</strong> - Modelo brings a thicker, smoother taste that stands out on a hot day. It is very refreshing making it an easy favorite when hot outside.</li>
+          <li><strong>#8 Budweiser</strong></li>
+          <li><strong>#9 Peroni</strong> - Peroni is a crisp beer that hits the spot when you are hungry. Clean and refreshing, it tastes amazing with barbecue food.</li>
+          <li><strong>#10 Sol</strong></li>
+        </ul>
+      </section>
+
+      <section id="styles">
+        <p class="greeting">04 / Styles</p>
+        <h2 class="section-title">
+          What's in your glass?
+        </h2>
+        <p class="subtitle">
+          Pilsner, Amber Lager, Pale Ale, IPA, Wheat Beer, and Stout.
+        </p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Style</th>
+              <th>Family</th>
+              <th>Tasting Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pilsner</strong></td>
+              <td>Lager</td>
+              <td>Crisp malt with a clean, slightly hoppy finish.</td>
+            </tr>
+            <tr>
+              <td><strong>Amber Lager</strong></td>
+              <td>Lager</td>
+              <td>Toasted malt with balanced hops and a smooth finish.</td>
+            </tr>
+            <tr>
+              <td><strong>Pale Ale</strong></td>
+              <td>Ale</td>
+              <td>Balanced malt with hop character.</td>
+            </tr>
+            <tr>
+              <td><strong>IPA</strong></td>
+              <td>Ale</td>
+              <td>Tastes of hops and bitterness.</td>
+            </tr>
+            <tr>
+              <td><strong>Wheat Beer</strong></td>
+              <td>Wheat</td>
+              <td>Soft texture with light grain or citrus notes.</td>
+            </tr>
+            <tr>
+              <td><strong>Stout</strong></td>
+              <td>Dark</td>
+              <td>Rich character with roasted coffee and chocolate notes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>
+          <strong>Good Taste Is Personal.</strong> Contact: <a href="mailto:r3law@uwaterloo.ca">r3law@uwaterloo.ca</a>
+        </p>
+        <p>
+          <a href="#top">Back to the first pour</a>
+        </p>
       </div>
-
-      <footer>
-        <div class="container">
-          <p>
-            <strong>Good Taste Is Personal.</strong> Contact: <a href="mailto:r3law@uwaterloo.ca">r3law@uwaterloo.ca</a>
-          </p>
-          <p>
-            <a href="#top">Back to the first pour</a>
-          </p>
-        </div>
-      </footer>
+    </footer>
   </body>
 </html>
