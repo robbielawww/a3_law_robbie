@@ -170,7 +170,7 @@
         display: block;
       }
 
-      #overview {
+      .overview {
         background-color: #111111;
         padding: 36px;
         margin: 24px 0;
@@ -186,13 +186,13 @@
       }
 
 
-      #overview .subtitle {
+      .overview .subtitle {
         color: #cccccc;
       }
 
 
 
-      #families {
+      .families {
         background-color: #f5f2ec;
         color: #111111;
         padding: 36px;
@@ -220,7 +220,7 @@
         object-fit: cover;
       }
 
-      #overview img {
+      .overview img {
         width: 100%;
         border-radius: 5px;
       }
@@ -235,30 +235,30 @@
         margin-bottom: 0;
       }
 
-      #top10 {
+      .top10 {
         background-color: #111111;
         padding: 36px;
         margin: 24px 0;
       }
 
-      #top10 h2 {
+      .top10 h2 {
         font-family: "Oswald", sans-serif;
         font-size: 2em;
         text-transform: uppercase;
         margin-bottom: 6px;
       }
 
-      #top10 .subtitle {
+      .top10 .subtitle {
         color: #cccccc;
       }
 
-      #top10 ul {
+      .top10 ul {
         list-style: none;
         padding: 0;
         margin: 0;
       }
 
-      #top10 li {
+      .top10 li {
         background-color: #222222;
         padding: 14px 18px;
         margin-bottom: 8px;
@@ -266,20 +266,20 @@
         color: #dddddd;
       }
 
-      #top10 li strong {
+      .top10 li strong {
         display: inline-block;
         width: 150px;
         color: #ffffff;
         font-size: 1.2em;
       }
 
-      #top10 .winner {
+      .top10 .winner {
         background-color: #d97706;
         color: #ffffff;
         padding: 20px;
       }
 
-      #top10 .winner strong {
+      .top10 .winner strong {
         display: block;
         width: auto;
         font-size: 1.5em;
@@ -291,14 +291,14 @@
         margin-top: 12px;
       }
 
-      #styles {
+      .styles {
         background-color: #f5f2ec;
         color: #111111;
         padding: 36px;
         margin: 24px 0;
       }
 
-      #styles .subtitle {
+      .styles .subtitle {
         color: #555555;
       }
 
@@ -359,7 +359,7 @@
     </header>
 
     <main class="container">
-      <div id="overview">
+      <div id="overview" class="overview">
         <div>
           <p class="label">
             A Beginner's Beer Guide </p>
@@ -374,7 +374,7 @@
         <img src="hero-beer.jpg" alt="Glass of beer on a counter" width="500" height="300">
       </div>
 
-      <div id="families">
+      <div id="families" class="families">
         <p class="label label-dark">
           Beer Families
         </p>
@@ -428,7 +428,7 @@
         </div>
       </div>
 
-      <div id="top10">
+      <div id="top10" class="top10">
         <p class="label">
           Top 10
         </p>
@@ -457,7 +457,7 @@
         </ul>
       </div>
 
-      <div id="styles">
+      <div id="styles" class="styles">
         <p class="label label-dark"> Styles</p>
         <h2 class="section-title">
           What's in Your Bottle?
@@ -522,3 +522,5 @@
     </footer>
   </body>
 </html>
+
+<!-- Reference: Used W3 School for "justify_content: space between" (https://www.w3schools.com/cssref/css3_pr_justify-content.php), AI Disclosure: No AI used for this assignment used when researching website topics and generating a beer bubble image for the background image -->
